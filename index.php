@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // TODO: Validar dades (min 3 caràcters, preu > 0)
     if (strlen($_POST['moneda']) < 3) {
         die("Nom de moneda invàlid.");
+    }
     if (array_search($_POST['moneda'], explode(", ", $moneda)) === false) {
         die("Moneda no permesa.");
     }
@@ -40,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header("Location: index.php");
     exit;
     }
-}
+
 
 // 3. CÀLCUL DEL TOTAL (A implementar pels alumnes)
 $total = 0;
